@@ -1,0 +1,89 @@
+{% extends 'common_code/base.html' %}
+{% load static %}
+{% block title %}Home{% endblock title %}
+
+{% block banner_slider %}
+<!--Banner Slider-->
+<div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner" style="height:455px;">
+        {% for banner in banner %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <img src="{{ banner.banner_img.url }}" class="d-block w-100" alt="Banner Image">
+        </div>
+        {% endfor %}
+    </div>
+
+    <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </a>
+</div>
+<!-- End Banner Slider -->
+{% endblock banner_slider %}
+
+{% block livesale %}
+<!-- Live Sale Section -->
+<div class="container">
+    <div class="row text-center p-5 text-white border-bottom shadow" style="background-color: violet;">
+        <h1>Welcome to RobinBird Fashion</h1>
+        <span>10% Instant Discount above 10,000 TK's product buy</span>
+        <!-- <small class="fw-lighter">Term and Condition Applied (For details visit 'https://www.aiquest.org/')</small> -->
+    </div>
+</div>
+<!-- End Live Sale Section -->
+{% endblock livesale %}
+
+{% block main-content %}
+<!-- 1st Product Slider -->
+<div class="m-3">
+    <h2>RobinBird |Saree</h2>
+    <!-- Slider 1 -->
+    <div class="owl-carousel" id="slider1" >
+        {% for saree in saree %}
+        <a href="{% url 'product-detail' saree.id %}" style="width:200px;"  class="btn">
+            <div class="item"><img src="{{saree.product_image.url}}" alt="" height="200px"><span
+                    class="fw-bold">{{saree.title}}</span><br><span class="fs-5">Tk. {{saree.discounted_price}}</span></div>
+        </a>
+        {% endfor %}
+        
+    </div>
+</div>
+<!-- End 1st Product Slider -->
+
+
+<!-- 2nd Product Slider -->
+<div class="mx-3">
+    <h2>RobinBird  | Lehenga</h2>
+    <!-- Slider 2 -->
+    <div class="owl-carousel" id="slider2">
+        {% for lehenga in lehenga %}
+        <a href="{% url 'product-detail' lehenga.id %}" class="btn">
+            <div class="item"><img src="{{lehenga.product_image.url}}" alt="" height="200px"><span
+                    class="fw-bold">{{lehenga.title}}</span><br><span class="fs-5">Tk. {{lehenga.discounted_price}}</span></div>
+        </a>
+        {% endfor %}
+        
+    </div>
+</div>
+<!-- End 2nd Product Slider -->
+
+
+<!-- 3rd Product Slider -->
+<div class="m-3">
+    <h2>RobinBird  | Top </h2>
+    <!-- Slider 3 -->
+    <div class="owl-carousel" id="slider3">
+        {% for top in top%}
+        <a href="{% url 'product-detail' top.id %}" class="btn">
+            <div class="item"><img src="{{top.product_image.url}}" alt="" height="200px"><span
+                    class="fw-bold">{{top.title}}</span><br><span class="fs-5">Tk. {{top.discounted_price}}</span></div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+<!-- End 3rd Product Slider -->
+{% endblock main-content %}
